@@ -1,57 +1,112 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ChevronDown } from "lucide-react";
-
+import { Leaf, MapPin, MessageCircle, Sprout } from "lucide-react";
 export default function HeroSection() {
   return (
-    <section className="relative min-h-[85vh] flex items-center overflow-hidden pb-16 bg-[var(--color-krem)]">
-
-      {/* Absolutely positioned image on the right */}
-      <div className="absolute right-0 md:right-[5%] lg:right-[8%] bottom-0 w-full md:w-1/2 h-[75vh] md:h-[85vh] z-10 pointer-events-none opacity-40 md:opacity-100 flex items-end justify-end md:justify-center">
-        <div className="relative w-full h-full max-w-[600px] xl:max-w-[700px]">
-          <Image
-            src="/images/hero.webp"
-            fill
-            alt="Zeytin Ustasından Doğal Ürünler"
-            className="object-contain object-bottom scale-100 hover:scale-[1.03] transition-transform duration-700"
-            preload
-            sizes="(max-width: 768px) 100vw, 50vw"
-          />
-        </div>
-      </div>
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-20">
-        <div className="flex flex-col md:flex-row items-center justify-start mt-16 md:mt-12">
-
-          {/* Left Text Content */}
-          <div className="flex-1 flex flex-col items-center text-center md:items-start md:text-left pt-12 md:pt-0 max-w-xl">
-            <span className="font-[family-name:var(--font-dancing-script)] text-[var(--color-zeytun)] text-3xl md:text-4xl mb-4 opacity-100 block font-bold">
-              Balıkesir, Ocaklar
-            </span>
-            <h1 className="font-[family-name:var(--font-playfair-display)] text-5xl md:text-7xl lg:text-[5rem] font-bold text-[var(--color-kahve)] mb-6 drop-shadow-sm leading-tight">
-              Doğanın En Saf <br className="hidden lg:block" /> Lezzetleri
-            </h1>
-            <p className="text-lg md:text-xl text-[var(--color-kahve)]/80 mb-10 max-w-lg font-medium leading-relaxed bg-white/30 md:bg-transparent backdrop-blur-sm md:backdrop-blur-none p-4 md:p-0 rounded-2xl">
-              Ocaklar&apos;dan sofralarınıza, el emeği ve doğallıkla hazırlanan zeytin ve zeytinyağı ürünleri.
-            </p>
-
-            <Link
-              href="/urunler"
-              className="group flex items-center gap-2 bg-[var(--color-toprak)] hover:bg-[var(--color-zeytun)] text-[var(--color-krem)] px-8 py-4 rounded-full font-semibold text-lg transition-all duration-300 transform hover:-translate-y-1 hover:shadow-xl w-fit"
-            >
-              Ürünleri Keşfet
-              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+    <section id="top" className="bg-white pt-[108px]" aria-labelledby="hero-title">
+      <div className="site-container grid items-center gap-10 pb-12 pt-10 md:grid-cols-2 md:gap-8 md:pb-14 md:pt-14 lg:gap-16 lg:py-16">
+        <div className="max-w-xl">
+          <span className="eyebrow mb-5 flex items-center gap-2">
+            <span className="h-px w-7 bg-[var(--color-toprak)]" />{" "}
+            Toprağımızdan, sofranıza
+          </span>
+          <h1
+            id="hero-title"
+            className="font-[family-name:var(--font-playfair-display)] text-[clamp(2.8rem,5.4vw,4.8rem)] font-medium leading-[1.12] tracking-[-.055em]"
+          >
+            İyi lezzetin
+            <br />
+            kökleri{" "}
+            <span className="italic text-[var(--color-zeytun)]">doğada.</span>
+          </h1>
+          <p className="mb-8 mt-6 max-w-[420px] text-base leading-[1.85] text-[#697266] lg:text-lg">
+            Ocaklar’ın zeytin kokan sofralarından size uzanan bir hikâye.
+            Zeytin, zeytinyağı ve özenle seçtiğimiz yöresel lezzetlerle tanışın.
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <Link href="/urunler" className="button-primary">
+              Ürünleri keşfet
+            </Link>
+            <Link href="#hikayemiz" className="button-secondary">
+              Hikâyemizi okuyun
             </Link>
           </div>
-
+          <div className="mt-9 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-[var(--color-saman)] pt-6 text-sm text-[#697266]">
+            <span className="flex items-center gap-2">
+              <MapPin size={16} className="text-[var(--color-zeytun)]" />{" "}
+              Balıkesir, Ocaklar
+            </span>
+            <span className="flex items-center gap-2">
+              <Leaf size={16} className="text-[var(--color-zeytun)]" /> Özenle
+              seçilen ürünler
+            </span>
+          </div>
+        </div>
+        <div className="hero-photo relative mx-auto w-full max-w-[560px]">
+          <div className="relative aspect-[1.12] overflow-hidden rounded-[24px] bg-[#f5f6f2] md:rounded-bl-[90px]">
+            <Image
+              src="/images/sofra-hero.webp"
+              fill
+              alt="Beyaz sofrada zeytin, zeytinyağı ve taze zeytin dallarından oluşan temsili sunum"
+              className="object-cover"
+              preload
+              sizes="(max-width: 767px) 100vw, 50vw"
+            />
+            <span className="absolute bottom-4 right-4 rounded-full bg-white/85 px-3 py-1 text-xs text-[#5b6657]">
+              Temsili sunum
+            </span>
+          </div>
+          <div className="absolute -bottom-4 left-4 flex items-center gap-3 rounded-xl border border-[var(--color-saman)] bg-white px-5 py-4 shadow-[0_8px_28px_#20372b0d] md:-left-5">
+            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#f0f4eb] text-[var(--color-zeytun)]">
+              <Sprout size={23} strokeWidth={1.5} />
+            </span>
+            <div>
+              <p className="font-[family-name:var(--font-playfair-display)] text-lg">
+                Sadelik. Emek. Lezzet.
+              </p>
+              <p className="mt-1 text-xs text-[#697266]">
+                Ocaklar’dan bir parça doğallık.
+              </p>
+            </div>
+          </div>
         </div>
       </div>
-
-      {/* Scroll Down Indicator */}
-      <Link href="#secilen-urunler" aria-label="Seçme ürünlere git" className="absolute bottom-24 left-1/2 -translate-x-[40%] md:-translate-x-1/2 z-30 flex flex-col items-center motion-safe:animate-bounce text-[var(--color-kahve)]/50">
-        <span className="text-sm font-bold tracking-widest uppercase mb-2">Aşağı Kaydır</span>
-        <ChevronDown className="w-6 h-6" />
-      </Link>
+      <div className="border-y border-[var(--color-saman)]">
+        <div className="site-container grid grid-cols-1 divide-y divide-[var(--color-saman)] py-3 text-sm sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+          {[
+            {
+              icon: Leaf,
+              title: "Yöresel lezzetler",
+              text: "Köklü bir sofra geleneği",
+            },
+            {
+              icon: Sprout,
+              title: "Özenli seçim",
+              text: "Her güne yakışan çeşitler",
+            },
+            {
+              icon: MessageCircle,
+              title: "Doğrudan iletişim",
+              text: "WhatsApp ile kolayca bilgi alın",
+            },
+          ].map(({ icon: Icon, title, text }) => (
+            <div
+              key={title}
+              className="flex items-center justify-center gap-3 py-4"
+            >
+              <Icon
+                size={22}
+                strokeWidth={1.4}
+                className="shrink-0 text-[var(--color-zeytun)]"
+              />
+              <div>
+                <p className="font-bold">{title}</p>
+                <p className="mt-1 text-xs text-[#697266]">{text}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }

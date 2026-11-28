@@ -1,46 +1,42 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { products } from "@/data/products";
 import ProductCard from "@/components/ui/ProductCard";
-
 export default function FeaturedProducts() {
-  const featured = products.filter((p) => p.featured);
-  const firstByCategory = featured.filter((p, i) => featured.findIndex((item) => item.category === p.category) === i);
-  const featuredProducts = [...firstByCategory, ...featured.filter((p) => !firstByCategory.includes(p))].slice(0, 6);
-
+  const featured = [
+    "siyah-kuru-sele",
+    "soguk-sikim-1l",
+    "yesil-cizik",
+    "ezine-peyniri",
+  ].map((id) => products.find((product) => product.id === id)!);
   return (
-    <section id="secilen-urunler" className="scroll-mt-28 pb-20 bg-[var(--color-krem)] relative z-20">
-      {/* Negative margin to overlap the Hero section slightly */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-20">
-        
-        {/* White container background to create a card effect over the dark hero */}
-        <div className="bg-white rounded-3xl shadow-xl p-8 md:p-12 border border-[var(--color-saman)]/50">
-          <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
-          <div className="max-w-2xl">
-            <span className="font-[family-name:var(--font-dancing-script)] text-[var(--color-zeytun)] text-xl font-medium block mb-2">
-              Lezzetlerimiz
-            </span>
-            <h2 className="font-[family-name:var(--font-playfair-display)] text-4xl md:text-5xl font-bold text-[var(--color-kahve)]">
-              Seçme Ürünlerimiz
-            </h2>
-          </div>
-          <Link
-            href="/urunler"
-            className="group flex items-center gap-2 text-[var(--color-zeytun)] font-semibold hover:text-[var(--color-toprak)] transition-colors"
-          >
-            Tüm Ürünleri Gör
-            <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-          </Link>
+    <section
+      id="secilen-urunler"
+      className="site-container scroll-mt-32 py-14 md:py-20"
+      aria-labelledby="featured-title"
+    >
+      <div className="mb-8 flex flex-wrap items-end justify-between gap-5">
+        <div>
+          <span className="eyebrow mb-3">Sofranın favorileri</span>
+          <h2 id="featured-title" className="section-title">
+            Bir kez tadınca, hep sofranızda.
+          </h2>
         </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          {featuredProducts.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
-        
-        </div>
+        <Link
+          href="/urunler"
+          className="border-b border-[var(--color-zeytun)] pb-1.5 text-sm font-bold text-[var(--color-zeytun)]"
+        >
+          Tüm ürünleri incele
+        </Link>
       </div>
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {featured.map((product) => (
+          <ProductCard key={product.id} product={product} />
+        ))}
+      </div>
+      <p className="mt-6 text-center text-sm text-[#697266]">
+        Güncel fiyat, stok ve teslimat bilgilerini WhatsApp üzerinden birlikte
+        netleştirelim.
+      </p>
     </section>
   );
 }

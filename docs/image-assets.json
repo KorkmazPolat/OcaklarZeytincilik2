@@ -1,0 +1,35 @@
+{
+  "generator": "Built-in image_gen tool",
+  "representative": true,
+  "encoding": "WebP quality 85; source PNGs preserved in Codex generated_images",
+  "assets": [
+    {
+      "path": "public/images/sofra-hero.webp",
+      "prompt": "Use case: photorealistic-natural. Asset type: a premium Turkish olive and olive oil shop website hero photograph, landscape 3:2 composition. A beautifully art directed Mediterranean breakfast still life on a white limestone table: a generous handmade shallow white ceramic bowl of glistening green and dark purple olives in the foreground, clear glass carafe of rich golden olive oil with no branding, a fresh olive branch with matte silver green leaves reaching from the right, a torn piece of rustic sourdough bread and tiny white plate of olive oil. Sunlight from upper left creates elegant crisp botanical shadows across a bright white backdrop, extremely tactile real textures and subtle film grain, natural appetizing colors, elevated editorial food photography, intimate slightly overhead camera. Background stays white. Asymmetric composition with subjects filling center and right, plenty of breathing room. No text, no letters, no logo, no people, no watermark. This is a representative mood photograph, not a branded product label."
+    },
+    {
+      "path": "public/images/category-olives.webp",
+      "prompt": "Editorial product-mockup photo for Turkish olive shop: shallow matte white ceramic bowl heaped with glossy wrinkled dark purple black dry cured olives, single olive twig and scattered two olives. Seamless white background, clean bright studio daylight from left with subtle natural shadow, premium tactile food photograph, slightly overhead three quarter angle, object centered, square image. No text, logos, labels, people or watermark."
+    },
+    {
+      "path": "public/images/category-oil.webp",
+      "prompt": "Editorial product-mockup photograph for premium Turkish olive oil shop: single elegant clear greenish glass bottle of golden olive oil with simple dark green cap, no label, with small ceramic dish of golden oil and an olive twig lying alongside. White seamless background, crisp natural sunlight and soft shadow, centered arrangement with breathing room, square image, realistic textures. No text, no logo, no watermark."
+    },
+    {
+      "path": "public/images/category-cheese.webp",
+      "prompt": "Editorial product-mockup photograph for Turkish regional cheese shop: a beautiful thick slab and two smaller slices of white Turkish feta style cheese on small white ceramic plate, tiny fresh thyme sprig. White seamless background, natural sunlight from left, subtle shadow, premium tactile food photograph, centered composition, square image. No words, logo, people or watermark."
+    },
+    {
+      "path": "public/images/category-soap.webp",
+      "prompt": "Editorial product-mockup photograph for traditional Turkish olive oil soap: two handmade pale sage green rectangular soap bars stacked at an angle, rough natural texture, olive twig beside them, white seamless background, clean natural sunlight from left and subtle shadow, centered premium composition with breathing room, square image. No words, no embossed text, no logo, no people, no watermark."
+    },
+    {
+      "path": "public/images/category-green-olives.webp",
+      "prompt": "Editorial product-mockup photograph for Turkish olive shop: shallow matte white ceramic bowl heaped with glossy green cracked and scored olives, a few scattered green olives and olive twig. Seamless white background, clean bright studio daylight from left with subtle natural shadow, premium tactile food photograph, slightly overhead three quarter angle, object centered with breathing room, square image. No text, logos, labels, people or watermark."
+    },
+    {
+      "path": "public/images/olive-grove.webp",
+      "prompt": "Photorealistic-natural editorial photograph of a serene coastal Marmara olive grove in autumn, low sun filtering through silver green olive leaves, ancient textured olive tree trunk in the foreground left, rows of olive trees with sunlit grass, distant soft blue hills. Authentic countryside near Erdek Balikesir Turkey. Rich natural green palette, warm sunlight, tactile bark, peaceful and sophisticated landscape, horizontal 3:2 photo. No text, no logos, no people, no watermark. Representative countryside mood imagery, not a specific verified farm."
+    }
+  ]
+}

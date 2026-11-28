@@ -1,21 +1,61 @@
 import Link from "next/link";
-import { Search, ListPlus, MessageCircle, ArrowUpRight } from "lucide-react";
+import { Search, ListPlus, MessageCircle } from "lucide-react";
 const steps = [
-  { icon: Search, title: "Lezzetinizi seçin", description: "Zeytin, zeytinyağı, peynir ve sabun çeşitlerini inceleyin." },
-  { icon: ListPlus, title: "Listenizi hazırlayın", description: "Ambalaj ve adet seçin; beğendiklerinizi aynı listede toplayın." },
-  { icon: MessageCircle, title: "Bizimle konuşun", description: "Fiyat, stok ve teslimatı WhatsApp üzerinden birlikte netleştirelim." },
+  {
+    icon: Search,
+    title: "Lezzetinizi keşfedin",
+    description: "Kategorilere göz atın, sofranıza yakışan ürünleri bulun.",
+  },
+  {
+    icon: ListPlus,
+    title: "Listenizi hazırlayın",
+    description:
+      "Ambalaj ve adet seçin. Beğendiklerinizi tek bir listede toplayın.",
+  },
+  {
+    icon: MessageCircle,
+    title: "Birlikte netleştirelim",
+    description:
+      "Listenizi WhatsApp’ta açın; fiyat, stok ve teslimatı bize sorun.",
+  },
 ];
 export default function ShoppingGuide() {
-  return <section className="bg-[var(--color-zeytun)] py-16 text-[var(--color-krem)]">
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div className="mb-10 flex flex-wrap items-end justify-between gap-5">
-        <div><p className="mb-3 text-xs uppercase tracking-[0.2em] opacity-75">Dükkân kadar yakın</p><h2 className="font-[family-name:var(--font-playfair-display)] text-3xl font-bold md:text-4xl">Sofranıza giden yol</h2></div>
-        <Link href="/urunler" className="flex items-center gap-2 rounded-full border border-white/40 px-5 py-3 text-sm font-semibold">Ürünleri keşfet <ArrowUpRight size={18} /></Link>
+  return (
+    <section className="bg-white py-14 md:py-20" aria-labelledby="guide-title">
+      <div className="site-container">
+        <div className="mb-10 flex flex-wrap items-end justify-between gap-5">
+          <div>
+            <span className="eyebrow mb-3">Dükkânımız kadar yakın</span>
+            <h2 id="guide-title" className="section-title">
+              Güzel bir sofra, üç kolay adım.
+            </h2>
+          </div>
+          <Link
+            href="/siparis-ve-teslimat"
+            className="border-b border-[var(--color-zeytun)] pb-1.5 text-sm font-bold text-[var(--color-zeytun)]"
+          >
+            Sipariş hakkında bilgi alın
+          </Link>
+        </div>
+        <ol className="grid gap-5 md:grid-cols-3">
+          {steps.map(({ icon: Icon, title, description }) => (
+            <li
+              key={title}
+              className="rounded-xl border border-[var(--color-saman)] bg-white p-7"
+            >
+              <span className="mb-6 flex h-12 w-12 items-center justify-center rounded-full bg-[#f1f5ec] text-[var(--color-zeytun)]">
+                <Icon size={23} strokeWidth={1.5} />
+              </span>
+              <h3 className="mb-3 font-[family-name:var(--font-playfair-display)] text-xl">
+                {title}
+              </h3>
+              <p className="text-sm leading-relaxed text-[#697266]">
+                {description}
+              </p>
+            </li>
+          ))}
+        </ol>
       </div>
-      <div className="grid gap-8 md:grid-cols-3">{steps.map(({ icon: Icon, title, description }, i) => <div key={title} className="border-t border-white/25 pt-6">
-        <div className="mb-5 flex items-center justify-between"><Icon size={28} strokeWidth={1.5} /><span className="font-[family-name:var(--font-playfair-display)] text-3xl opacity-50">0{i + 1}</span></div>
-        <h3 className="mb-3 text-xl font-bold">{title}</h3><p className="max-w-sm text-sm leading-relaxed opacity-85">{description}</p>
-      </div>)}</div>
-    </div>
-  </section>;
+    </section>
+  );
 }

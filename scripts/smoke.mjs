@@ -74,6 +74,17 @@ try {
     assert.equal((sitemap.match(/<loc>/g) ?? []).length, 0);
   }
   checks += 3;
+  for (const path of [...new Set(products.map(product => product.image)), "/images/sofra-hero.webp", "/images/olive-grove.webp"]) {
+    const response = await request(path);
+    assert.equal(response.status, 200, path);
+    assert.ok(response.headers.get("content-type")?.startsWith("image/"), path);
+    checks++;
+  }
+  const optimized = await request("/_next/image?url=%2Fimages%2Fsofra-hero.webp&w=640&q=75");
+  assert.equal(optimized.status, 200, "Hero image optimization");
+  assert.ok(optimized.headers.get("content-type")?.startsWith("image/"));
+  checks++;
+
   const image = await request("/opengraph-image");
   assert.equal(image.status, 200);
   assert.ok(image.headers.get("content-type")?.startsWith("image/"));

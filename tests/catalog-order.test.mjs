@@ -133,3 +133,12 @@ test("Preview environments cannot be indexed", () => {
     delete process.env.VERCEL_ENV; delete process.env.NEXT_PUBLIC_SITE_URL; assert.equal(isIndexable(), false);
   } finally { keys.forEach((key, index) => { if (saved[index] === undefined) delete process.env[key]; else process.env[key] = saved[index]; }); }
 });
+
+test("Every catalogue image points to a shipped representative asset", () => {
+  for (const product of products) {
+    assert.ok(product.image.startsWith("/images/"), product.id);
+    assert.ok(fs.existsSync(path.join(__dirname, "..", "public", product.image.slice(1))), product.image);
+  }
+  const green = products.filter(product => product.id.startsWith("yesil-"));
+  assert.ok(green.every(product => product.image.includes("green-olives")));
+});
