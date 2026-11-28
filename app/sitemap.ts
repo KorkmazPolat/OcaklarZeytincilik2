@@ -5,7 +5,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const origin = getSiteUrl();
   if (!origin || !isIndexable()) return [];
   return [
-    ...["", "/urunler", "/iletisim", "/siparis-ve-teslimat", "/gizlilik"].map((path) => ({ url: origin + path })),
-    ...products.map((p) => ({ url: origin + "/urunler/" + encodeURIComponent(p.id) })),
+    ...[
+      "",
+      "/urunler",
+      "/iletisim",
+      "/siparis-ve-teslimat",
+      "/gizlilik",
+      "/zeytinin-yolculugu",
+    ].map((path) => ({ url: origin + path })),
+    ...products.map((p) => ({
+      url: origin + "/urunler/" + encodeURIComponent(p.id),
+    })),
   ];
 }

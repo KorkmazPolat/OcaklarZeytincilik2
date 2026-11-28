@@ -8,7 +8,10 @@ export default function Footer() {
       <div className="site-container">
         <div className="mb-10 grid gap-10 md:grid-cols-[1.3fr_1fr_1.2fr]">
           <div>
-            <Link href="/#top" className="mb-5 inline-flex items-center gap-2.5">
+            <Link
+              href="/#top"
+              className="mb-5 inline-flex items-center gap-2.5"
+            >
               <Leaf
                 size={29}
                 strokeWidth={1.4}
@@ -35,6 +38,7 @@ export default function Footer() {
               {[
                 { href: "/urunler", name: "Tüm ürünlerimiz" },
                 { href: "/#hikayemiz", name: "Hikâyemiz" },
+                { href: "/zeytinin-yolculugu", name: "Zeytinin yolculuğu" },
                 { href: "/siparis-ve-teslimat", name: "Sipariş ve teslimat" },
                 { href: "/iletisim", name: "İletişim ve konum" },
               ].map((link) => (

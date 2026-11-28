@@ -7,6 +7,7 @@ import { useOrder } from "@/components/order/OrderProvider";
 const links = [
   { name: "Ana sayfa", href: "/#top" },
   { name: "Ürünlerimiz", href: "/urunler" },
+  { name: "Zeytinin yolculuğu", href: "/zeytinin-yolculugu" },
   { name: "Hikâyemiz", href: "/#hikayemiz" },
   { name: "İletişim", href: "/iletisim" },
 ];
@@ -33,7 +34,7 @@ export default function Navbar() {
         setIsOpen(false);
     }
     function resize() {
-      if (window.innerWidth >= 768) setIsOpen(false);
+      if (window.innerWidth >= 1024) setIsOpen(false);
     }
     window.addEventListener("keydown", keydown);
     window.addEventListener("pointerdown", outside);
@@ -79,7 +80,7 @@ export default function Navbar() {
         </Link>
         <nav
           aria-label="Ana menü"
-          className="hidden items-center gap-7 md:flex lg:gap-9"
+          className="hidden items-center gap-5 lg:flex xl:gap-7"
         >
           {links.map((link) => (
             <Link
@@ -119,7 +120,7 @@ export default function Navbar() {
             aria-expanded={isOpen}
             aria-controls="mobile-navigation"
             onClick={() => setIsOpen(!isOpen)}
-            className="rounded-lg p-3 md:hidden"
+            className="rounded-lg p-3 lg:hidden"
           >
             {isOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
@@ -130,7 +131,7 @@ export default function Navbar() {
           ref={panel}
           id="mobile-navigation"
           aria-label="Mobil menü"
-          className="absolute inset-x-0 top-full flex flex-col gap-1 border-b border-[var(--color-saman)] bg-white p-5 shadow-lg md:hidden"
+          className="absolute inset-x-0 top-full flex flex-col gap-1 border-b border-[var(--color-saman)] bg-white p-5 shadow-lg lg:hidden"
         >
           {links.map((link) => (
             <Link
