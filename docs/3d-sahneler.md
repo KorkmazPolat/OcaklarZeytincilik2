@@ -2,6 +2,8 @@
 
 29 Kasım 2026.
 
+Kullanıcının isteğiyle sayfa geçici olarak yayından kaldırıldı: menü, ana sayfa ve alt bilgi bağlantıları ile sitemap kaydı kaldırıldı; doğrudan adres 404 döner. Sayfa taslağı `components/journey/JourneyPageDraft.tsx` içinde, sahne ve animasyon kodları aynı klasörde korunuyor.
+
 - Uzun üretim hattı yerine her seferinde yalnızca bir istasyon görünür. Kadraj, masaüstünde ve telefonda aktif sahneye göre boyutlanır.
 - Aynı çiftçi her sahneye yürüyerek girer, işi yapar ve sağa yürüyerek sonraki aşamaya geçer. Son sahnede şişenin yanında kalır.
 - Yedi aşama korunur: hasat, ayıklama, yıkama, kırma, yoğurma, sıkım/ayırma ve dolum. Süre 63 saniyedir; duraklatma, hız, zaman çubuğu ve sahne seçimi kullanılabilir.

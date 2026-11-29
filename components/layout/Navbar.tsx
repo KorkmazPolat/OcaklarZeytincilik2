@@ -7,7 +7,6 @@ import { useOrder } from "@/components/order/OrderProvider";
 const links = [
   { name: "Ana sayfa", href: "/#top" },
   { name: "Ürünlerimiz", href: "/urunler" },
-  { name: "Zeytinin yolculuğu", href: "/zeytinin-yolculugu" },
   { name: "Hikâyemiz", href: "/#hikayemiz" },
   { name: "İletişim", href: "/iletisim" },
 ];

@@ -65,7 +65,6 @@ try {
     "/siparis",
     "/gizlilik",
     "/siparis-ve-teslimat",
-    "/zeytinin-yolculugu",
   ]) {
     const response = await request(route);
     assert.equal(response.status, 200, route);
@@ -117,7 +116,9 @@ try {
   }
   assert.equal((await request("/urunler/olmayan-urun")).status, 404);
   assert.equal((await request("/olmayan-sayfa")).status, 404);
-  checks += 2;
+  assert.equal((await request("/zeytinin-yolculugu")).status, 404);
+  assert.ok(!homeHtml.includes("/zeytinin-yolculugu"));
+  checks += 4;
   for (const path of [
     "/robots.txt",
     "/sitemap.xml",

@@ -11,7 +11,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       "/iletisim",
       "/siparis-ve-teslimat",
       "/gizlilik",
-      "/zeytinin-yolculugu",
     ].map((path) => ({ url: origin + path })),
     ...products.map((p) => ({
       url: origin + "/urunler/" + encodeURIComponent(p.id),

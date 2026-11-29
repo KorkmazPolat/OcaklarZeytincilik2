@@ -38,7 +38,6 @@ export default function Footer() {
               {[
                 { href: "/urunler", name: "Tüm ürünlerimiz" },
                 { href: "/#hikayemiz", name: "Hikâyemiz" },
-                { href: "/zeytinin-yolculugu", name: "Zeytinin yolculuğu" },
                 { href: "/siparis-ve-teslimat", name: "Sipariş ve teslimat" },
                 { href: "/iletisim", name: "İletişim ve konum" },
               ].map((link) => (

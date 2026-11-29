@@ -61,10 +61,7 @@ export default function AboutSnippet() {
             ))}
           </ul>
           <div className="flex flex-wrap gap-3">
-            <Link href="/zeytinin-yolculugu" className="button-primary">
-              Zeytinin yolculuğunu izle
-            </Link>
-            <Link href="/iletisim" className="button-secondary">
+            <Link href="/iletisim" className="button-primary">
               Bizimle tanışın
             </Link>
           </div>
