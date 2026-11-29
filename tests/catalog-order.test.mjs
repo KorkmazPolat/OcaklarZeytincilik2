@@ -260,3 +260,28 @@ test("Journey seeking reaches every stage and handles invalid time safely", () =
   for (const time of [-100, NaN, Infinity])
     assert.deepEqual(journeyFrame(time), { index: 0, progress: 0, time: 0 });
 });
+
+const { journeySceneFrame } = load("lib/journey.ts");
+test("Each close-up scene has an entrance, a working pose and a rightward exit", () => {
+  const enter = journeySceneFrame(0);
+  const work = journeySceneFrame(3);
+  const exit = journeySceneFrame(JOURNEY_STEP_SECONDS - 0.5);
+  assert.ok(enter.entering && enter.moving);
+  assert.ok(!work.moving && work.workProgress > 0);
+  assert.ok(exit.leaving && exit.actorX > work.actorX);
+  assert.ok(enter.actorX < work.actorX);
+  const next = journeySceneFrame(JOURNEY_STEP_SECONDS);
+  assert.equal(next.index, 1);
+  assert.ok(next.entering);
+});
+test("Walking stays within each scene and the final bottled-oil pose stays on screen", () => {
+  for (let index = 0; index < journeySteps.length; index++) {
+    const frame = journeySceneFrame(index * JOURNEY_STEP_SECONDS + 3);
+    assert.equal(frame.actorX, 1.05);
+    assert.ok(!frame.moving);
+  }
+  const final = journeySceneFrame(JOURNEY_DURATION);
+  assert.ok(final.complete);
+  assert.ok(!final.moving && !final.leaving);
+  assert.equal(final.actorX, 1.05);
+});

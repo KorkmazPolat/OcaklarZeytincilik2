@@ -7,7 +7,6 @@ export const journeySteps = [
     description:
       "Yolculuk zeytin ağacında başlar. Toplayıcımız olgun meyveleri dallardan alır, sepetinde biriktirir ve işleme alanına taşır.",
     detail: "Meyveler, dallara ve zeytine zarar vermeden özenle toplanır.",
-    x: -9,
     color: "#6d8655",
   },
   {
@@ -18,7 +17,6 @@ export const journeySteps = [
       "Toplanan zeytinler ayıklama tezgâhına dökülür. Yaprak ve dallar ayrılır; meyveler bir sonraki adıma hazırlanır.",
     detail:
       "Yaprakların ve yabancı maddelerin ayrılması hazırlığın ilk aşamasıdır.",
-    x: -6,
     color: "#8b9560",
   },
   {
@@ -28,7 +26,6 @@ export const journeySteps = [
     description:
       "Zeytinler yıkama haznesinden geçer. Toplayıcımız temizlenen meyveleri kırma bölümüne aktarır.",
     detail: "Yüzeydeki toz ve kalıntılar suyla uzaklaştırılır.",
-    x: -3,
     color: "#6b99a0",
   },
   {
@@ -38,7 +35,6 @@ export const journeySteps = [
     description:
       "Zeytinler çekirdekleriyle birlikte kırılır. Dönen taşların altında, yağ damlacıklarını taşıyan zeytin hamuru oluşur.",
     detail: "Bu sahne, kırma işlemini geleneksel taş düzeniyle temsil eder.",
-    x: 0,
     color: "#8d826b",
   },
   {
@@ -49,7 +45,6 @@ export const journeySteps = [
       "Zeytin hamuru haznede yavaşça karıştırılır. Küçük yağ damlacıklarının bir araya gelmesi, ayırma aşamasını kolaylaştırır.",
     detail:
       "Yoğurma, diğer adıyla malaksasyon, kontrollü bir hazırlık adımıdır.",
-    x: 3,
     color: "#81925d",
   },
   {
@@ -60,7 +55,6 @@ export const journeySteps = [
       "Hazırlanan hamur temsili preste sıkılır. Altın renkli yağ, hamurdan ayrılarak toplama kabına akar.",
     detail:
       "Pres, süreci anlatmak için kullanılır. Modern tesislerde ayırma santrifüjle de yapılabilir.",
-    x: 6,
     color: "#b58b2c",
   },
   {
@@ -71,7 +65,6 @@ export const journeySteps = [
       "Ayrılan yağın dinlendirme ve ürüne göre süzme aşamasının ardından şişeye doluşunu izleyin. Toplayıcımız kapağı kapatır; ağaçta başlayan yolculuk tamamlanır.",
     detail:
       "Bu animasyon temsili bir anlatımdır; gerçek üretim yöntemleri ürüne ve tesise göre değişir.",
-    x: 9,
     color: "#9b7e33",
   },
 ] as const;
@@ -91,5 +84,41 @@ export function journeyFrame(seconds: number) {
       (safeTime - index * JOURNEY_STEP_SECONDS) / JOURNEY_STEP_SECONDS,
     ),
     time: safeTime,
+  };
+}
+
+export function journeySceneFrame(seconds: number) {
+  const frame = journeyFrame(seconds);
+  const last = frame.index === journeySteps.length - 1;
+  const enterEnd = 0.16;
+  const exitStart = last ? 1 : 0.8;
+  const complete = frame.time >= JOURNEY_DURATION;
+  const entering = frame.progress < enterEnd && !complete;
+  const leaving = !last && frame.progress >= exitStart;
+  const smooth = (value: number) => {
+    const t = Math.max(0, Math.min(1, value));
+    return t * t * (3 - 2 * t);
+  };
+  const walkProgress = entering
+    ? frame.progress / enterEnd
+    : leaving
+      ? (frame.progress - exitStart) / (1 - exitStart)
+      : 0;
+  return {
+    ...frame,
+    complete,
+    entering,
+    leaving,
+    moving: entering || leaving,
+    walkProgress,
+    actorX: entering
+      ? -2.8 + 3.85 * smooth(walkProgress)
+      : leaving
+        ? 1.05 + 2.75 * smooth(walkProgress)
+        : 1.05,
+    workProgress: Math.max(
+      0,
+      Math.min(1, (frame.progress - enterEnd) / (exitStart - enterEnd)),
+    ),
   };
 }

@@ -5,8 +5,7 @@ import {
   Play,
   Pause,
   RotateCcw,
-  Maximize2,
-  Focus,
+  Camera,
   Check,
   Leaf,
   Droplets,
@@ -48,7 +47,7 @@ export default function JourneyExperience() {
   const [time, setTime] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState(1);
-  const [overview, setOverview] = useState(false);
+  const [cameraRevision, setCameraRevision] = useState(0);
   const [ready, setReady] = useState(false);
   const [error, setError] = useState(false);
   const [seek, setSeek] = useState({ time: 0, revision: 0 });
@@ -75,7 +74,8 @@ export default function JourneyExperience() {
   return (
     <div>
       <section
-        id="journey-viewer" className="scroll-mt-32 overflow-hidden rounded-2xl border border-[var(--color-saman)] bg-white"
+        id="journey-viewer"
+        className="scroll-mt-32 overflow-hidden rounded-2xl border border-[var(--color-saman)] bg-white"
         aria-label="Zeytinin ağaçtan şişeye 3B yolculuğu"
       >
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-saman)] px-5 py-4 sm:px-7">
@@ -86,27 +86,25 @@ export default function JourneyExperience() {
             <div>
               <p className="text-sm font-bold">Zeytinin yolculuğu</p>
               <p className="mt-0.5 text-xs text-[#697266]">
-                Ağaçtan şişeye · 7 adım
+                Yakın plan · Sahne {frame.index + 1} / {journeySteps.length}
               </p>
             </div>
           </div>
           <button
             type="button"
-            onClick={() => setOverview((value) => !value)}
+            onClick={() => setCameraRevision((value) => value + 1)}
             disabled={!ready || error}
-            aria-pressed={overview}
             className="flex min-h-11 items-center gap-2 rounded-lg border border-[var(--color-saman)] px-3 text-sm font-semibold disabled:opacity-40"
           >
-            {overview ? <Focus size={16} /> : <Maximize2 size={16} />}
-            {overview ? "Adıma odaklan" : "Tüm süreci gör"}
+            <Camera size={16} /> Kamerayı sıfırla
           </button>
         </div>
-        <div className="relative h-[370px] overflow-hidden bg-white sm:h-[440px] lg:h-[480px]">
+        <div className="relative h-[430px] overflow-hidden bg-white sm:h-[480px] lg:h-[520px]">
           {!error && (
             <JourneyScene
               playing={playing}
               speed={speed}
-              overview={overview}
+              cameraRevision={cameraRevision}
               seek={seek}
               onProgress={onProgress}
               onReady={onReady}
@@ -208,8 +206,9 @@ export default function JourneyExperience() {
             className="block h-5 w-full cursor-pointer accent-[var(--color-zeytun)] disabled:opacity-40"
           />
           <p className="mt-3 text-xs leading-relaxed text-[#697266]">
-            Bir adımı seçerek o bölümden devam edin. Masaüstünde sahneyi
-            sürükleyerek farklı açılardan inceleyebilirsiniz.
+            Her sahneyi yakından izleyin; çiftçi sağa yürüdüğünde sonraki aşama
+            başlar. Aşağıdan istediğiniz sahneye geçebilir, masaüstünde
+            görüntüyü sürükleyerek döndürebilirsiniz.
           </p>
         </div>
       </section>
@@ -227,7 +226,9 @@ export default function JourneyExperience() {
               type="button"
               onClick={() => {
                 goTo(index * JOURNEY_STEP_SECONDS, ready && !error);
-                document.getElementById("journey-viewer")?.scrollIntoView({block:"start"});
+                document
+                  .getElementById("journey-viewer")
+                  ?.scrollIntoView({ block: "start" });
               }}
               aria-pressed={active}
               className={`flex min-h-24 flex-col items-start gap-3 rounded-xl border p-4 text-left text-sm transition-colors ${active ? "border-[var(--color-zeytun)] bg-[#f2f6ed] text-[var(--color-zeytun)]" : "border-[var(--color-saman)] bg-white hover:bg-[#f7f9f4]"}`}

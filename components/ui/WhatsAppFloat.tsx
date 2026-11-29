@@ -5,7 +5,8 @@ import { MessageCircle } from "lucide-react";
 
 export default function WhatsAppFloat() {
   const pathname = usePathname();
-  if (["/siparis", "/iletisim"].includes(pathname)) return null;
+  if (["/siparis", "/iletisim", "/zeytinin-yolculugu"].includes(pathname))
+    return null;
   return (
     <a
       href={whatsappLink("Merhaba, bilgi almak istiyorum.")}
