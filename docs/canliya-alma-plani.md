@@ -57,7 +57,7 @@ Kaynak: [Netlify kredi ve limitleri](https://www.netlify.com/pricing/).
 
 ### 3. İşletme bilgileri ve yayın kapısı — yaklaşık 15–30 dakika
 
-Telefon ve mevcut genel adres kullanıcının tercihiyle kodda korunacak. Bunlar doğrulanmış gerçek müşteri hattı/açık adres olarak kayda geçirilmeyecek. Mevcut release:check örnek numarayı ve eksik işletme değişkenlerini reddediyor; bu kontrol müşteri yayını için sessizce atlanmayacak.
+Telefon ve mevcut genel adres kullanıcının tercihiyle kodda korunacak. 29 Kasım 2026 tarihli kullanıcı talebiyle normal build, Vercel üretim ortamında da eksik işletme bilgileri için yalnızca uyarı verir. Böylece tasarım güncellemeleri mevcut bilgilerle yayınlanabilir. Bu bilgiler doğrulanmış gerçek müşteri hattı/açık adres olarak kayda geçirilmez. `release:check` ve açıkça seçilen `REQUIRE_PUBLISH_CONFIG=1` sıkı doğrulamayı sürdürür.
 
 Gerçek işletme yayını için gerekli değişkenler:
 
@@ -70,7 +70,7 @@ Gerçek işletme yayını için gerekli değişkenler:
 | NEXT_PUBLIC_WORKING_HOURS | Çalışma saatleri |
 | NEXT_PUBLIC_MAP_LATITUDE / NEXT_PUBLIC_MAP_LONGITUDE | Dükkânın doğrulanmış koordinatları |
 | SITE_PREVIEW | Üretimde false, önizlemede true |
-| REQUIRE_PUBLISH_CONFIG | Üretimde 1, kontrollü önizlemede 0 |
+| REQUIRE_PUBLISH_CONFIG | Mevcut bilgilerle yayın için 0; gerçek işletme bilgilerini zorunlu tutmak için 1 |
 
 Mevcut örnek bilgiler korunurken teknik test adresi açılabilir; bu durum gerçek sipariş almaya hazır müşteri yayınıyla aynı değildir. Alan adı ve gerçek WhatsApp hedefi şu an bilinmiyor. Ayrıntılar .env.example ve docs/launch-readiness.md içinde.
 

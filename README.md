@@ -1,6 +1,6 @@
 # Ocaklar Zeytincilik
 
-Türkçe ürün kataloğu; Next.js 16.3.8, React 19.3 ve Node.js 24.
+Türkçe ürün kataloğu; Next.js 16.4.6, React 19.3 ve Node.js 24.
 
 ## Çalıştırma
 
@@ -31,7 +31,7 @@ npm run release:check
 npm run release
 ```
 
-`release` önce işletme ayarlarını doğrular, sonra kod/test/derleme/üretim kontrollerini çalıştırır. `REQUIRE_PUBLISH_CONFIG=1` veya Vercel üretim ortamı eksik bilgilerle derlemeyi durdurur. Diğer ortamlarda varsayılan bilgilerle yerel önizleme mümkündür.
+`build`, Vercel üretim ortamı dahil, eksik işletme bilgilerini uyarı olarak gösterip mevcut bilgilerle devam eder. Kullanıcının tercihiyle bu bilgiler daha sonra hosting değişkenlerinden tamamlanabilir. Sıkı kontrol istendiğinde `REQUIRE_PUBLISH_CONFIG=1` derlemeyi durdurur. `release:check` ve `release` her zaman işletme ayarlarını doğrular.
 
 Mevcut örnek telefon ve adres kullanıcının isteğiyle kodda korunmuştur. Bunlar gerçek yayın bilgisi olarak doğrulanmış değildir. Yayın kontrolü örnek numarayı kabul etmez; müşteri mesajlarının doğru işletmeye ulaşması için hosting değişkenlerini ayarlayın.
 
